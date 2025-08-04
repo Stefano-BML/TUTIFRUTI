@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutifrutti Multijugador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de inicio -->
+        <div id="lobbyScreen" class="screen">
+            <header>
+                <h1>🍎 TUTIFRUTTI pareja 🍌</h1>
+                <p>Juega en tiempo real con tu pareja</p>
+            </header>
+            
+            <div class="lobby-actions">
+                <div class="action-card">
+                    <h3>🎮 Crear Nueva Partida</h3>
+                    <input type="text" id="playerName" placeholder="Tu nombre" maxlength="15">
+                    <button id="createGameBtn" class="btn btn-primary">Crear Sala</button>
+                </div>
+                
+                <div class="action-card">
+                    <h3>🔗 Unirse a Partida</h3>
+                    <input type="text" id="joinPlayerName" placeholder="Tu nombre" maxlength="15">
+                    <input type="text" id="gameCode" placeholder="Código de sala" maxlength="6">
+                    <button id="joinGameBtn" class="btn btn-success">Unirse</button>
+                </div>
+            </div>
+            
+
+        </div>
+
+        <!-- Pantalla de espera -->
+        <div id="waitingScreen" class="screen hidden">
+            <header>
+                <h1>🍎 TUTIFRUTTI 🍌</h1>
+                <div class="game-code-display">
+                    <h2>Código de sala: <span id="displayGameCode"></span></h2>
+                    <p>Comparte este código con tu pareja</p>
+                </div>
+            </header>
+            
+            <div class="waiting-area">
+                <div class="player-status">
+                    <h3>👥 Jugadores en la sala:</h3>
+                    <div id="playersList"></div>
+                </div>
+                
+                <div class="waiting-message">
+                    <div class="spinner"></div>
+                    <p>Esperando a que se unan ambos jugadores...</p>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="leaveGameBtn" class="btn btn-danger">Salir de la Sala</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de juego -->
+        <div id="gameScreen" class="screen hidden">
+            <header>
+                <h1>🍎 TUTIFRUTTI PAREJA 🍌</h1>
+                <div class="game-info">
+                    <div class="letter-display">
+                        <span>Letra actual: </span>
+                        <span id="currentLetter">-</span>
+                    </div>
+                    <div class="timer-display">
+                        <span>Tiempo: </span>
+                        <span id="timer">0:00</span>
+                    </div>
+                    <div class="round-display">
+                        <span>Ronda: </span>
+                        <span id="roundNumber">1</span>
+                    </div>
+                    <div class="game-status">
+                        <span id="gameStatus">Esperando...</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary" disabled>Comenzar Ronda</button>
+                <button id="stopBtn" class="btn btn-danger" disabled>STOP!</button>
+                <button id="scoreBtn" class="btn btn-secondary" disabled>Calcular Puntos</button>
+                <button id="newRoundBtn" class="btn btn-success" disabled>Nueva Ronda</button>
+                <button id="disconnectBtn" class="btn btn-warning">Salir del Juego</button>
+            </div>
+
+            <div class="game-area">
+                <div class="player-section my-section">
+                    <h2 id="myPlayerName">👤 Tú</h2>
+                    <div class="categories">
+                        <div class="category">
+                            <label>Nombre:</label>
+                            <input type="text" id="my-nombre" disabled>
+                        </div>
+                        <div class="category">
+                            <label>Animal:</label>
+                            <input type="text" id="my-animal" disabled>
+                        </div>
+                        <div class="category">
+                            <label>Color:</label>
+                            <input type="text" id="my-color" disabled>
+                        </div>
+                        <div class="category">
+                            <label>Fruta:</label>
+                            <input type="text" id="my-fruta" disabled>
+                        </div>
+                        <div class="category">
+                            <label>País:</label>
+                            <input type="text" id="my-pais" disabled>
+                        </div>
+                        <div class="category">
+                            <label>Objeto:</label>
+                            <input type="text" id="my-objeto" disabled>
+                        </div>
+                    </div>
+                    <div class="score-section">
+                        <h3>Puntos esta ronda:</h3>
+                        <input type="number" id="my-score" min="0" max="60" value="0" disabled>
+                        <h3>Total: <span id="my-total">0</span></h3>
+                    </div>
+                </div>
+
+                <div class="player-section opponent-section">
+                    <h2 id="opponentPlayerName">👤 Oponente</h2>
+                    <div class="categories">
+                        <div class="category">
+                            <label>Nombre:</label>
+                            <input type="text" id="opponent-nombre" disabled readonly>
+                        </div>
+                        <div class="category">
+                            <label>Animal:</label>
+                            <input type="text" id="opponent-animal" disabled readonly>
+                        </div>
+                        <div class="category">
+                            <label>Color:</label>
+                            <input type="text" id="opponent-color" disabled readonly>
+                        </div>
+                        <div class="category">
+                            <label>Fruta:</label>
+                            <input type="text" id="opponent-fruta" disabled readonly>
+                        </div>
+                        <div class="category">
+                            <label>País:</label>
+                            <input type="text" id="opponent-pais" disabled readonly>
+                        </div>
+                        <div class="category">
+                            <label>Objeto:</label>
+                            <input type="text" id="opponent-objeto" disabled readonly>
+                        </div>
+                    </div>
+                    <div class="score-section">
+                        <h3>Puntos esta ronda:</h3>
+                        <input type="number" id="opponent-score" min="0" max="60" value="0" disabled readonly>
+                        <h3>Total: <span id="opponent-total">0</span></h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings">
+                <h3>⚙️ Configuración</h3>
+                <div class="setting-item">
+                    <label for="timeLimit">Tiempo límite (segundos):</label>
+                    <input type="number" id="timeLimit" value="120" min="30" max="300">
+                </div>
+            </div>
+
+            <div class="history">
+                <h3>📊 Historial de Rondas</h3>
+                <div id="gameHistory"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
